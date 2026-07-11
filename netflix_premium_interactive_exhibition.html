@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NEURAL_LINK_V8.4 // CYBERCORE SYSTEMS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Space+Mono:wght@400;700&amp;family=Inter:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#e5e1e3",
+                        "on-tertiary-container": "#002f33",
+                        "surface-bright": "#3a393a",
+                        "on-tertiary-fixed-variant": "#004f54",
+                        "on-primary-container": "#5c000a",
+                        "secondary-fixed": "#e2e2e2",
+                        "on-error": "#690005",
+                        "surface-container-low": "#1c1b1d",
+                        "primary-container": "#ff5354",
+                        "primary-fixed": "#ffdad7",
+                        "on-secondary-fixed-variant": "#454747",
+                        "on-error-container": "#ffdad6",
+                        "on-surface-variant": "#e8bcb9",
+                        "tertiary-container": "#00a0aa",
+                        "error-container": "#93000a",
+                        "outline-variant": "#5e3f3d",
+                        "primary": "#ffb3ae",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "surface-container-lowest": "#0e0e0f",
+                        "surface-tint": "#ffb3ae",
+                        "inverse-on-surface": "#313032",
+                        "inverse-surface": "#e5e1e3",
+                        "outline": "#af8784",
+                        "tertiary-fixed-dim": "#00dbe9",
+                        "surface-variant": "#353436",
+                        "primary-fixed-dim": "#ffb3ae",
+                        "tertiary-fixed": "#7df4ff",
+                        "surface-container-highest": "#353436",
+                        "tertiary": "#00dbe9",
+                        "error": "#ffb4ab",
+                        "surface": "#131315",
+                        "background": "#131315",
+                        "secondary-fixed-dim": "#c6c6c6",
+                        "on-tertiary": "#00363a",
+                        "surface-container": "#201f21",
+                        "on-primary": "#68000d",
+                        "surface-dim": "#131315",
+                        "on-primary-fixed-variant": "#930016",
+                        "surface-container-high": "#2a2a2b",
+                        "on-surface": "#e5e1e3",
+                        "on-primary-fixed": "#410005",
+                        "inverse-primary": "#c00020",
+                        "on-tertiary-fixed": "#002022",
+                        "secondary": "#c6c6c6",
+                        "on-secondary-container": "#b5b5b5",
+                        "on-secondary": "#2f3131",
+                        "secondary-container": "#454747"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "unit": "4px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px",
+                        "max-width": "1440px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Anton"],
+                        "data-label": ["Space Mono"],
+                        "data-value": ["Space Mono"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Anton"],
+                        "body-md": ["Inter"],
+                        "display-lg-mobile": ["Anton"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["72px", {"lineHeight": "1.1", "letterSpacing": "0.02em", "fontWeight": "400"}],
+                        "data-label": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "400"}],
+                        "data-value": ["12px", {"lineHeight": "1.0", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-md": ["32px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "display-lg-mobile": ["48px", {"lineHeight": "1.1", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #050506;
+            color: #e5e1e3;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        .glass-panel {
+            background: rgba(19, 19, 21, 0.7);
+            backdrop-filter: blur(40px);
+            border: 1px solid rgba(226, 226, 222, 0.1);
+        }
+
+        .hot-red-glow {
+            box-shadow: 0 0 15px rgba(255, 32, 54, 0.5);
+        }
+
+        .industrial-edge {
+            clip-path: polygon(10px 0%, 100% 0%, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0% 100%, 0% 10px);
+        }
+
+        .scanline {
+            background: linear-gradient(to bottom, transparent 50%, rgba(255, 32, 54, 0.05) 50%);
+            background-size: 100% 4px;
+            pointer-events: none;
+        }
+
+        .custom-cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #ffb3ae;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease;
+            mix-blend-mode: difference;
+        }
+
+        .custom-cursor-trail {
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, rgba(255, 179, 174, 0.3) 0%, transparent 70%);
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        @keyframes flicker {
+            0% { opacity: 1; }
+            5% { opacity: 0.8; }
+            10% { opacity: 1; }
+            15% { opacity: 0.9; }
+            20% { opacity: 1; }
+            100% { opacity: 1; }
+        }
+
+        .animate-flicker {
+            animation: flicker 4s infinite linear;
+        }
+
+        @keyframes laser-pulse {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .laser-line {
+            height: 1px;
+            width: 50px;
+            background: #ff5354;
+            box-shadow: 0 0 10px #ff5354;
+            position: absolute;
+            bottom: 0;
+            animation: laser-pulse 2s infinite linear;
+        }
+
+        .scene-container {
+            perspective: 2000px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .laptop-rig {
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease-out;
+        }
+
+        /* Technical Grid Overlay */
+        .tech-grid {
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        .mask-vignette {
+            mask-image: radial-gradient(circle, black 40%, transparent 90%);
+        }
+    </style>
+</head>
+<body class="font-body-md selection:bg-primary selection:text-on-primary">
+<div class="custom-cursor" id="cursor"></div>
+<div class="custom-cursor-trail" id="cursor-trail"></div>
+<!-- Top AppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-desktop py-4 backdrop-blur-xl border-b border-white/10 shadow-[0_0_20px_rgba(0,0,0,0.8)]">
+<div class="font-headline-md text-headline-md text-primary drop-shadow-[0_0_10px_rgba(255,179,174,0.5)]">
+            NEURAL_LINK_V8.4
+        </div>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="font-data-label text-data-label uppercase tracking-widest text-primary border-b-2 border-primary pb-1 hover:text-primary hover:glow-sm transition-all" href="#features">SENSORS</a>
+<a class="font-data-label text-data-label uppercase tracking-widest text-on-surface-variant/70 hover:text-primary hover:glow-sm transition-all" href="#showroom">NET_MAP</a>
+<a class="font-data-label text-data-label uppercase tracking-widest text-on-surface-variant/70 hover:text-primary hover:glow-sm transition-all" href="#pricing">VAULT</a>
+<div class="flex items-center gap-4 ml-8">
+<span class="material-symbols-outlined text-primary hover:text-white transition-colors cursor-pointer">settings_input_component</span>
+<span class="material-symbols-outlined text-primary hover:text-white transition-colors cursor-pointer">terminal</span>
+<button class="bg-primary text-on-primary px-6 py-2 industrial-edge font-bold hover:brightness-125 transition-all">SCAN_AREA</button>
+</div>
+</nav>
+</header>
+<!-- Loading Screen (Initial Overlay) -->
+<div class="fixed inset-0 z-[100] bg-background flex flex-col items-center justify-center transition-opacity duration-1000" id="loader">
+<div class="w-64 h-1 bg-surface-container-highest relative overflow-hidden">
+<div class="absolute h-full bg-primary w-1/3 animate-[laser-pulse_1.5s_infinite_linear]"></div>
+</div>
+<p class="font-data-label text-data-label mt-4 tracking-[0.2em] text-primary animate-pulse">INITIALIZING NEURAL_LINK...</p>
+</div>
+<main class="relative z-10">
+<!-- Hero Section: Cinematic Floating Showcase -->
+<section class="scene-container tech-grid overflow-hidden">
+
+<div class="laptop-rig flex flex-col items-center justify-center relative z-20" id="hero-rig">
+<div class="relative group">
+<!-- Volumetric Glow -->
+<div class="absolute -inset-20 bg-primary/20 blur-[120px] rounded-full group-hover:bg-primary/30 transition-all duration-700"></div>
+<img class="w-[600px] h-auto drop-shadow-[0_40px_60px_rgba(255,32,54,0.3)] hover:scale-105 transition-transform duration-500" data-alt="A high-end metallic matte black workstation laptop floating weightlessly in a dense, pressurized atmosphere filled with deep red volumetric fog and drifting embers. The laptop screen is dark, reflecting the crimson highlights of the environment. Cinematic, high-contrast industrial lighting creates sharp metallic highlights on the edges of the device, emphasizing its sleek cyberpunk aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCl6cMHeWVrso-2z7AUpTEWlW8Yv3InoAx1U4xuHaLKQbD9u20QxAERbou80kygZTIlxMwu7tyVjS4uW8RMw5-DFYUFzpD_2dO9C-YuVmgkX8jxlVv_C6T-PAekFpA8Il53RzVmNprbkCEhbR1C2Fns5hchK3DxUsLNsM2aXnSRXRBn34rt7EiTCTpKBSl6An2rdbDDulhdh5ZK1B0lHCyXwYOEvBYgxlIBjPSK2yTSxWZPS_Zbn1Cofb0n_6S8ZHpzfSYDwxXNcDf_"/>
+<!-- HUD Overlays -->
+<div class="absolute -right-24 top-0 glass-panel p-4 industrial-edge animate-flicker">
+<p class="font-data-value text-data-value text-primary border-b border-primary/30 pb-1 mb-2">SYS_REF: 88-04</p>
+<p class="font-data-label text-data-label text-white">REIMAGINE REALITY.</p>
+</div>
+</div>
+<div class="mt-16 text-center">
+<h1 class="font-display-lg text-display-lg text-white mb-4 tracking-tighter" id="typed-text">
+                        NETFLIX PREMIUM
+                    </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mx-auto opacity-70">
+                        EXPERIENCE THE FUTURE OF COMPUTING. A CONTINUOUS JOURNEY BEGINS NOW.
+                    </p>
+<button class="mt-8 flex items-center gap-3 px-10 py-4 border-2 border-primary text-primary industrial-edge hover:bg-primary hover:text-on-primary transition-all group">
+<span class="material-symbols-outlined group-hover:rotate-90 transition-transform">play_circle</span>
+<span class="font-data-label">EXPLORE JOURNEY</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Features Section: Holographic Workspace -->
+<section class="min-h-screen py-24 px-margin-desktop relative" id="features">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary/50 to-transparent"></div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+<div class="space-y-8">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 border border-primary/20 industrial-edge">
+<div class="w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_#ff2036]"></div>
+<span class="font-data-value text-data-value text-primary">SENSORS_ACTIVE</span>
+</div>
+<h2 class="font-display-lg text-display-lg text-white leading-none">HOLOGRAPHIC<br/><span class="text-primary">WORKSPACE</span></h2>
+<div class="space-y-6">
+<!-- Bento-ish Features -->
+<div class="glass-panel p-6 industrial-edge group hover:border-primary/50 transition-all cursor-pointer">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-4xl text-primary">layers</span>
+<div>
+<h3 class="font-headline-md text-headline-md text-white mb-2">MULTI-LAYERED PROJECTIONS</h3>
+<p class="font-body-md text-on-surface-variant">Interact with infinite virtual displays in 3D space. Real-time data visualization and manipulation.</p>
+</div>
+</div>
+</div>
+<div class="glass-panel p-6 industrial-edge group hover:border-primary/50 transition-all cursor-pointer">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-4xl text-primary">touch_app</span>
+<div>
+<h3 class="font-headline-md text-headline-md text-white mb-2">TACTILE FEEDBACK ENGINE</h3>
+<p class="font-body-md text-on-surface-variant">Feel the digital realm. Haptic response and force feedback for immersive control.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="relative">
+
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-64 h-64 border border-primary/20 rounded-full animate-pulse"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Why Section (Benefits): AI Laboratory -->
+<section class="min-h-screen py-24 bg-surface-container-lowest/50 relative overflow-hidden">
+
+<div class="max-w-6xl mx-auto px-6 relative z-10">
+<div class="text-center mb-20">
+<h2 class="font-display-lg text-display-lg text-white mb-4">AI LABORATORY</h2>
+<p class="font-data-label text-data-label text-primary tracking-widest">SYSTEM STATUS: OPTIMIZED</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Floating Data Block 1 -->
+<div class="glass-panel p-8 industrial-edge relative overflow-hidden group">
+<div class="laser-line"></div>
+<h4 class="font-data-label text-data-label text-primary mb-4">UPTIME_METRIC</h4>
+<div class="text-5xl font-display-lg text-white mb-2 group-hover:text-primary transition-colors">99.98%</div>
+<p class="font-body-md text-on-surface-variant">Global network stability across all neural segments. Zero-latency synchronization.</p>
+<div class="mt-6 flex gap-1">
+<div class="w-4 h-2 bg-primary shadow-[0_0_5px_#ff2036]"></div>
+<div class="w-4 h-2 bg-primary shadow-[0_0_5px_#ff2036]"></div>
+<div class="w-4 h-2 bg-primary shadow-[0_0_5px_#ff2036]"></div>
+<div class="w-4 h-2 bg-surface-container-highest"></div>
+</div>
+</div>
+<!-- Floating Data Block 2 (Central Energy Core) -->
+<div class="glass-panel p-8 industrial-edge border-primary/30 relative flex flex-col items-center justify-center text-center scale-110 shadow-[0_0_30px_rgba(255,32,54,0.1)]">
+<div class="w-24 h-24 rounded-full border-2 border-primary/50 flex items-center justify-center mb-6 animate-spin-slow">
+<span class="material-symbols-outlined text-5xl text-primary" style="font-variation-settings: 'FILL' 1;">shield</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-white mb-2">TRUST ENGINE</h4>
+<p class="font-body-md text-on-surface-variant">256-bit bio-metric encryption protocols active.</p>
+</div>
+<!-- Floating Data Block 3 -->
+<div class="glass-panel p-8 industrial-edge relative overflow-hidden group">
+<div class="laser-line" style="animation-delay: -1s"></div>
+<h4 class="font-data-label text-data-label text-primary mb-4">USER_LOAD</h4>
+<div class="text-5xl font-display-lg text-white mb-2 group-hover:text-primary transition-colors">2.4M+</div>
+<p class="font-body-md text-on-surface-variant">Operators currently connected to the central hive-mind processing unit.</p>
+<div class="mt-6 flex gap-1">
+<div class="w-4 h-2 bg-primary shadow-[0_0_5px_#ff2036]"></div>
+<div class="w-4 h-2 bg-primary shadow-[0_0_5px_#ff2036]"></div>
+<div class="w-4 h-2 bg-primary shadow-[0_0_5px_#ff2036]"></div>
+<div class="w-4 h-2 bg-primary shadow-[0_0_5px_#ff2036]"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Products Section (Showroom): Luxury Showroom -->
+<section class="min-h-screen py-24 px-margin-desktop bg-surface relative" id="showroom">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+<div>
+<h2 class="font-display-lg text-display-lg text-white">LUXURY<br/><span class="text-secondary-fixed">SHOWROOM</span></h2>
+</div>
+<div class="font-data-label text-data-label text-on-surface-variant/50 max-w-xs">
+                    SELECT_ITEM // ROTATE_MODULE // INSPECT_HARDWARE_INTEGRITY
+                </div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Product Card 1 -->
+<div class="glass-panel industrial-edge group cursor-pointer hover:border-primary/50 transition-all duration-500 overflow-hidden">
+<div class="h-64 relative overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A macro close-up of a futuristic laptop's hinge mechanism, made of brushed gunmetal and glowing internal fiber-optic cables emitting a faint red light. The metallic textures are crisp, with shallow depth of field focusing on the intricate mechanical engineering. The environment is dark and moody, typical of a high-end cyberpunk tech laboratory." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDx0zCKuHalC7rJlXbtII4vf-f0WNMBTgWExW94JBypA0EQuUNqdJRh7oa5maj4liNrdtYUzN0sjHEqhP1_v41uEtqNwrvZZ8tT6jl8Ge0KD90ELMe0xCpKhZZm4sdRRp7o795DBuLz87ZGac3AsF8WUdDqiRPOusbYQbfPiEQz3CAJJBfMsfdtdnx-i3U_I7Nv5Eyma2ySMZybSDRTuD5N3S1dFZSpm5BN-VYggPdyh0BaRp-VU-389D1-_lI-srLgJhQ8te4lryeZ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-60"></div>
+<div class="absolute top-4 right-4 bg-primary text-on-primary font-data-value px-2 py-1 industrial-edge">NEW</div>
+</div>
+<div class="p-6">
+<h4 class="font-headline-md text-headline-md text-white mb-2">NEURAL_V8</h4>
+<p class="font-body-md text-on-surface-variant mb-4">Standard biometric synchronization module.</p>
+<div class="flex justify-between items-center">
+<span class="font-data-label text-primary">2.499 CREDITS</span>
+<span class="material-symbols-outlined text-primary group-hover:translate-x-2 transition-transform">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="glass-panel industrial-edge group cursor-pointer hover:border-primary/50 transition-all duration-500 overflow-hidden">
+<div class="h-64 relative overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A sleek, dark laptop chassis lying on a glowing cyan-lit workbench. The surface of the laptop is matte black with a subtle hexagonal pattern barely visible under the industrial spotlights. Digital blueprints and code snippets are projected onto the surrounding air as faint holographic overlays. The atmosphere is cold, precise, and technologically advanced." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAR4yYAQot6URGa5MyKNQiCFbYoFby7YxHj1xmrXkTg7AoeHraK4FqJhzb3jtdY0BDjOUBQIPLTNnlFUkrRqdT65HiZ-7HGhOqD170QFbOvFLIbOINiFfPcOmSXX4KtAakuzJpHAWso6PsQ8ds0Sm38x2wIdAKQyKhSWDf20zwOKnvxq05qCLtIb0Df6sNx-cdMB2HA1PiZSxkf3zQxvoRec5QoVh4s_7ce40pSURXLsYTkeKQjs9EEz2YJfZ3daInzlTtZ5c94V8IK"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-60"></div>
+</div>
+<div class="p-6">
+<h4 class="font-headline-md text-headline-md text-white mb-2">X-PROCESSOR</h4>
+<p class="font-body-md text-on-surface-variant mb-4">Quantum-ready computation core for elite operators.</p>
+<div class="flex justify-between items-center">
+<span class="font-data-label text-primary">3.198 CREDITS</span>
+<span class="material-symbols-outlined text-primary group-hover:translate-x-2 transition-transform">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="glass-panel industrial-edge group cursor-pointer hover:border-primary/50 transition-all duration-500 overflow-hidden">
+<div class="h-64 relative overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Interior view of a high-tech electronics storage pod, illuminated by pulsing red vertical light bars. Rows of identical, sealed carbon-fiber cases containing neural link hardware are stacked perfectly. The scene conveys mass-production for an elite military force, with cold metallic surfaces and a sharp industrial focus. Highly detailed and cinematic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZjoWoD2e0hSyQDNLvnvyTXYrZwnwzV__LA_wf31tEIxRuP1Sef3-sFgky9kwEbtBxSVTpPthQ4OBDWCtPVf-OvHXJJqcOso5beHZchHAuvgVA1NPx-uUrDfA3VWuLWhHpypAXZ84ukqjy5FXUF1kgKRerZbXm7m1uWmwZhLGQRmVdiIv9WQf3f_VuAhNp5SRIG1iD5ADBJ1pFJ4J83KUIl3bVa1ZrvC6j1fipxJsyzDHHKk4diW0jzYgmvNXZd1m6tShaIfPuFEdG"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-60"></div>
+</div>
+<div class="p-6">
+<h4 class="font-headline-md text-headline-md text-white mb-2">MATRIX_NODE</h4>
+<p class="font-body-md text-on-surface-variant mb-4">High-bandwidth neural transmitter array.</p>
+<div class="flex justify-between items-center">
+<span class="font-data-label text-primary">4.299 CREDITS</span>
+<span class="material-symbols-outlined text-primary group-hover:translate-x-2 transition-transform">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="glass-panel industrial-edge group cursor-pointer hover:border-primary/50 transition-all duration-500 overflow-hidden">
+<div class="h-64 relative overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A detailed shot of a laptop's trackpad being activated by a glowing red fingerprint. The light reflects off the brushed metal frame, showing dust particles caught in the beam of a laser scanner. The aesthetic is gritty but premium, mixing industrial brutalism with high-tech laser precision. The mood is high-stakes and secure." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEoll64UnBAo8quk0tvd4c-EH8XuGRCmEYmBrUHnY6XVZckmy8gYC7czXb1kc4gulxQSOFDVWaDHlPAezfFgX0H_6Z3p8lIHeNjtZgoJIWdw-HK7yM8QS8z4TlEiikEKdpYZFPiw9_wwWtwmCxIGc1YpumZkkpXT7tl9XRPCfuBP2fzUAmv_4brDLC8WRbSP3-gh9_G55405F1SsVTBnhk7Rs4U7AHGVwYxWUs9vlEskJy16XuNuWQ9xAnAUkdR50S9ebRzYmhK8NG"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-60"></div>
+<div class="absolute top-4 right-4 bg-tertiary text-on-tertiary font-data-value px-2 py-1 industrial-edge">PREMIUM</div>
+</div>
+<div class="p-6">
+<h4 class="font-headline-md text-headline-md text-white mb-2">QUANTUM_EDGE</h4>
+<p class="font-body-md text-on-surface-variant mb-4">Unlimited potential for deep-web navigation.</p>
+<div class="flex justify-between items-center">
+<span class="font-data-label text-primary">5.999 CREDITS</span>
+<span class="material-symbols-outlined text-primary group-hover:translate-x-2 transition-transform">arrow_forward</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Pricing Section: Cyberpunk Command Terminal -->
+<section class="min-h-screen py-24 px-margin-desktop relative tech-grid flex items-center justify-center" id="pricing">
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-transparent"></div>
+<div class="w-full max-w-5xl glass-panel p-10 industrial-edge border-primary/30 relative">
+<!-- Terminal Header -->
+<div class="flex justify-between items-center border-b border-primary/20 pb-6 mb-10">
+<div class="flex items-center gap-4">
+<div class="w-4 h-4 bg-primary animate-pulse"></div>
+<div>
+<p class="font-data-label text-data-label text-primary">NEURAL LINK // PRICING TERMINAL</p>
+<p class="font-data-value text-data-value text-on-surface-variant/50">ENCRYPTION LEVEL: MAXIMAL</p>
+</div>
+</div>
+<div class="font-data-label text-data-label text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">lock_open</span> SYSTEM STATUS: ACTIVE
+                    </div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+<!-- Pricing Table -->
+<div class="space-y-4">
+<div class="flex justify-between items-center p-4 border-b border-white/5 hover:bg-white/5 transition-colors group">
+<span class="font-headline-md text-headline-md text-white group-hover:text-primary transition-colors">BASIC_ACCESS</span>
+<span class="font-data-label text-primary">2.499 CREDITS</span>
+</div>
+<div class="flex justify-between items-center p-4 border-b border-white/5 hover:bg-white/5 transition-colors group">
+<span class="font-headline-md text-headline-md text-white group-hover:text-primary transition-colors">ENHANCED_PROC</span>
+<span class="font-data-label text-primary">3.198 CREDITS</span>
+</div>
+<div class="flex justify-between items-center p-4 border-b border-white/5 hover:bg-white/5 transition-colors group">
+<span class="font-headline-md text-headline-md text-white group-hover:text-primary transition-colors">ELITE_MATRIX</span>
+<span class="font-data-label text-primary">4.299 CREDITS</span>
+</div>
+<div class="flex justify-between items-center p-4 border-b border-primary/30 bg-primary/5 group">
+<span class="font-headline-md text-headline-md text-primary">QUANTUM_EDGE</span>
+<span class="font-data-label text-primary">5.999 CREDITS</span>
+</div>
+</div>
+<!-- Action Panel -->
+<div class="flex flex-col justify-between">
+<div class="space-y-6">
+<h3 class="font-headline-md text-headline-md text-white uppercase">Initialize Transaction</h3>
+<p class="font-body-md text-on-surface-variant">Place your biometric identifier on the scanner below to verify credit transfer through the neural network. All transactions are non-traceable and encrypted via Quantum Node.</p>
+</div>
+<div class="mt-12 group cursor-pointer">
+<div class="w-full h-24 border-2 border-primary/30 flex items-center justify-center industrial-edge relative overflow-hidden group-hover:border-primary transition-all">
+<div class="absolute inset-0 bg-primary/5 group-hover:bg-primary/10 transition-all"></div>
+<div class="laser-line"></div>
+<div class="flex items-center gap-6 relative z-10">
+<span class="material-symbols-outlined text-5xl text-primary animate-pulse" style="font-variation-settings: 'FILL' 1;">fingerprint</span>
+<div class="text-left">
+<p class="font-headline-md text-headline-md text-white">INITIATE PURCHASE</p>
+<p class="font-data-label text-data-label text-primary/70">// SECURE TRANSACTION</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer (Contact): AI Control Center -->
+<footer class="relative w-full overflow-hidden w-full py-12 px-margin-desktop flex flex-col md:flex-row justify-between items-end gap-8 bg-gradient-to-t from-surface-container-lowest to-transparent backdrop-blur-3xl border-t-2 border-primary/30 shadow-[0_-20px_50px_rgba(255,32,54,0.1)]">
+<!-- Rainy City Background Mockup -->
+<div class="absolute inset-0 z-0 opacity-40 mix-blend-multiply pointer-events-none">
+<div class="bg-cover bg-center w-full h-full mask-vignette" data-alt="A wide cinematic view from a dark, high-rise penthouse overlooking a futuristic rainy city. Neon signs in crimson and white reflect off wet pavement and massive glass windows. Flying vehicles drift through a foggy skyline filled with monolithic corporate skyscrapers. The atmosphere is melancholic yet technologically grandiose, perfectly capturing the night-city industrial aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAHQknO0AOnaIfeVt7TkQp8MX4BGXB-G80_gQWh8ppuqywtLL51Y_gnLEDMwDGzZN7tRbar1skWeGIo7N2mz3bveU14hJir0clm5s8dwjDUzcPjOi0COFCe3RhkjRK9qV86ZzpYnWg7f3egoWMMgWwTb4hxNO5QKl8PdwtfeGK4MVfPftEopvSPkrE9auQ9rtrBKzYHf16IXBXHjts6jrZZ7RZn3uYi17arv9RPbplMbZk3ErhIQYZPk7WReR9lAZSSDHnpTjQ4qirA')"></div>
+</div>
+<div class="relative z-10 w-full md:w-auto">
+<div class="font-headline-md text-headline-md text-primary mb-2">NEURAL_LINK</div>
+<div class="font-data-label text-data-label text-on-surface-variant/70 mb-8 max-w-sm">
+                GLOBAL_NETWORK_ESTABLISHED // ALL_NODES_SECURE
+            </div>
+<div class="space-y-4">
+<div class="flex items-center gap-4 group">
+<span class="material-symbols-outlined text-primary group-hover:glow-sm">alternate_email</span>
+<span class="font-data-label text-data-label text-on-surface-variant hover:text-primary transition-all cursor-pointer">INFO@CYBERCORE.SYS</span>
+</div>
+<div class="flex items-center gap-4 group">
+<span class="material-symbols-outlined text-primary group-hover:glow-sm">call</span>
+<span class="font-data-label text-data-label text-on-surface-variant hover:text-primary transition-all cursor-pointer">+84 000-TERMINAL</span>
+</div>
+<div class="flex items-center gap-4 group">
+<span class="material-symbols-outlined text-primary group-hover:glow-sm">location_on</span>
+<span class="font-data-label text-data-label text-on-surface-variant hover:text-primary transition-all cursor-pointer">SECTOR_7, NEO-SAIGON</span>
+</div>
+</div>
+</div>
+<div class="relative z-10 flex flex-col items-end gap-8">
+<div class="flex gap-6">
+<a class="font-data-label text-data-label text-on-surface-variant hover:text-tertiary hover:tracking-widest transition-all duration-500" href="#">DATA_PRIVACY</a>
+<a class="font-data-label text-data-label text-on-surface-variant hover:text-tertiary hover:tracking-widest transition-all duration-500" href="#">PROTOCOLS</a>
+<a class="font-data-label text-data-label text-on-surface-variant hover:text-tertiary hover:tracking-widest transition-all duration-500" href="#">SUPPORT_SIGNAL</a>
+</div>
+<div class="text-right">
+<p class="font-data-label text-data-label text-on-surface-variant/30">© 2035 NIGHT_CITY_OS</p>
+<div class="mt-4 flex gap-4">
+<span class="material-symbols-outlined text-primary cursor-pointer hover:scale-125 transition-transform">share</span>
+<span class="material-symbols-outlined text-primary cursor-pointer hover:scale-125 transition-transform">rss_feed</span>
+<span class="material-symbols-outlined text-primary cursor-pointer hover:scale-125 transition-transform">terminal</span>
+</div>
+</div>
+</div>
+</footer>
+<!-- Audio Widget -->
+<div class="fixed bottom-8 left-8 z-50 glass-panel px-4 py-2 industrial-edge flex items-center gap-4 border-primary/20">
+<div class="flex items-end gap-1 h-4">
+<div class="w-1 h-2 bg-primary animate-[flicker_1s_infinite]"></div>
+<div class="w-1 h-4 bg-primary animate-[flicker_1.5s_infinite]"></div>
+<div class="w-1 h-3 bg-primary animate-[flicker_0.8s_infinite]"></div>
+</div>
+<span class="font-data-value text-data-value text-primary tracking-tighter">BGM: NEURAL_WAVE.MP3</span>
+<span class="material-symbols-outlined text-primary text-sm cursor-pointer hover:scale-110">pause</span>
+</div>
+<script>
+        // Custom Cursor Logic
+        const cursor = document.getElementById('cursor');
+        const trail = document.getElementById('cursor-trail');
+        
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            
+            setTimeout(() => {
+                trail.style.left = e.clientX + 'px';
+                trail.style.top = e.clientY + 'px';
+            }, 50);
+        });
+
+        // Parallax Effect for Laptop Rig
+        const heroRig = document.getElementById('hero-rig');
+        document.addEventListener('mousemove', (e) => {
+            const xAxis = (window.innerWidth / 2 - e.clientX) / 25;
+            const yAxis = (window.innerHeight / 2 - e.clientY) / 25;
+            heroRig.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        });
+
+        // Typing effect for Hero
+        const textElement = document.getElementById('typed-text');
+        const text = textElement.innerText;
+        textElement.innerText = '';
+        let i = 0;
+        function typeWriter() {
+            if (i < text.length) {
+                textElement.innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, 100);
+            }
+        }
+        
+        // Loader Simulation
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('opacity-0', 'pointer-events-none');
+                typeWriter();
+            }, 2000);
+        });
+
+        // Scroll Reveal logic
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('transition-all', 'duration-1000', 'ease-out');
+            observer.observe(section);
+        });
+    </script>
+</body></html>
